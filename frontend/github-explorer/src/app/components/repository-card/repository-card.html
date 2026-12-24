@@ -1,0 +1,35 @@
+<mat-card class="repository-card" appearance="outlined">
+  <mat-card-header>
+    <img mat-card-avatar [src]="repository().owner.avatar_url" [alt]="repository().owner.login + ' avatar'" loading="lazy" />
+    <mat-card-title>{{ repository().name }}</mat-card-title>
+    <mat-card-subtitle>{{ repository().owner.login }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="description">{{ repository().description || 'No description provided.' }}</p>
+    <div class="metadata">
+      <span>{{ repository().stargazers_count | number }} stars</span>
+      <span>{{ repository().language || 'Language not specified' }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <a mat-button [href]="repository().html_url" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    <button
+      mat-flat-button
+      type="button"
+      [disabled]="disabled() || busy() || (mode() === 'bookmark' && bookmarked())"
+      (click)="actionSelected.emit(repository())"
+    >
+      @if (busy()) {
+        {{ mode() === 'remove' ? 'Removing...' : 'Saving...' }}
+      } @else if (mode() === 'remove') {
+        Remove
+      } @else if (bookmarked()) {
+        Bookmarked
+      } @else {
+        Bookmark
+      }
+    </button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,49 @@
+<header class="page-header">
+  <h1>Search repositories</h1>
+  <p>Find GitHub repositories and save the ones you want to revisit.</p>
+</header>
+
+<form class="search-form" (submit)="$event.preventDefault(); search()">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search keyword</mat-label>
+    <input matInput [formControl]="keyword" placeholder="For example, angular" />
+    @if (keyword.hasError('required')) {
+      <mat-error>Enter a search keyword.</mat-error>
+    }
+  </mat-form-field>
+  <button mat-flat-button type="submit" [disabled]="loading()">Search</button>
+</form>
+
+@if (bookmarksLoading()) {
+  <p class="status" aria-live="polite">Loading bookmark status...</p>
+} @else if (bookmarkError()) {
+  <div class="status status-error" role="alert">
+    <span>{{ bookmarkError() }}</span>
+    <button mat-button type="button" (click)="loadBookmarks()">Retry</button>
+  </div>
+}
+
+@if (loading()) {
+  <div class="loading-state" aria-live="polite">
+    <mat-spinner [diameter]="32" aria-label="Searching repositories" />
+    <span>Searching repositories...</span>
+  </div>
+} @else if (error()) {
+  <p class="status status-error" role="alert">{{ error() }}</p>
+} @else if (!searched()) {
+  <p class="status">Enter a keyword to start searching.</p>
+} @else if (results().length === 0) {
+  <p class="status">No repositories found. Try another keyword.</p>
+} @else {
+  <div class="repository-grid">
+    @for (repository of results(); track repository.id) {
+      <app-repository-card
+        [repository]="repository"
+        [bookmarked]="bookmarkedIds().has(repository.id)"
+        [busy]="pendingIds().has(repository.id)"
+        [disabled]="bookmarksLoading() || bookmarkError() !== null"
+        (actionSelected)="addBookmark($event)"
+      />
+    }
+  </div>
+}

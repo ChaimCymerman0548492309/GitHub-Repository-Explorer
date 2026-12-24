@@ -1,0 +1,16 @@
+<mat-toolbar class="toolbar">
+  <a class="brand" routerLink="/">GitHub Repository Explorer</a>
+  <nav class="navigation" aria-label="Main navigation">
+    @if (auth.isAuthenticated()) {
+      <a mat-button routerLink="/search" routerLinkActive="active">Search</a>
+      <a mat-button routerLink="/bookmarks" routerLinkActive="active">Bookmarks</a>
+      <button mat-button type="button" (click)="logout()">Logout</button>
+    } @else {
+      <a mat-button routerLink="/login" routerLinkActive="active">Login</a>
+    }
+  </nav>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

@@ -1,0 +1,29 @@
+<header class="page-header">
+  <h1>Bookmarks</h1>
+  <p>Your saved GitHub repositories.</p>
+</header>
+
+@if (loading()) {
+  <div class="loading-state" aria-live="polite">
+    <mat-spinner [diameter]="32" aria-label="Loading bookmarks" />
+    <span>Loading bookmarks...</span>
+  </div>
+} @else if (error()) {
+  <div class="status status-error" role="alert">
+    <span>{{ error() }}</span>
+    <button mat-button type="button" (click)="loadBookmarks()">Retry</button>
+  </div>
+} @else if (repositories().length === 0) {
+  <p class="status">No bookmarks yet. <a routerLink="/search">Search repositories</a> to add one.</p>
+} @else {
+  <div class="repository-grid">
+    @for (repository of repositories(); track repository.id) {
+      <app-repository-card
+        [repository]="repository"
+        mode="remove"
+        [busy]="pendingIds().has(repository.id)"
+        (actionSelected)="removeBookmark($event)"
+      />
+    }
+  </div>
+}
