@@ -1,16 +1,19 @@
 using GitHubExplorer.Api.Models;
 using GitHubExplorer.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GitHubExplorer.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/repositories")]
 public class RepositoriesController(GitHubService gitHubService) : ControllerBase
 {
     [HttpGet("search")]
     [ProducesResponseType<GitHubSearchResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status429TooManyRequests)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status504GatewayTimeout)]

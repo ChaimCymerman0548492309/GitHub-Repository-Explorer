@@ -61,9 +61,14 @@ default CORS configuration allows `http://localhost:4200`.
 
 ## Demo users
 
-The predefined demo usernames are `chaim`, `tamir`, and `guest`. The API stores
-salted password hashes, not plaintext passwords. Demo passwords are not
-published here; obtain them from the project owner.
+These are public demonstration credentials, not production accounts. The API
+stores salted password hashes, not plaintext passwords.
+
+| Username | Password |
+|---|---|
+| `chaim` | `Demo123!` |
+| `tamir` | `Demo456!` |
+| `guest` | `Demo789!` |
 
 There is no registration or database. Replace the demo authentication design
 and use HTTPS and appropriate secret management for any real deployment.
@@ -92,9 +97,9 @@ between backend instances.
 | `POST /api/bookmarks` | Save a complete repository object; returns 201 when added or 204 for a duplicate. |
 | `DELETE /api/bookmarks/{id}` | Remove the user's bookmark; returns 204 or 404 if absent. |
 
-Bookmark endpoints require a valid bearer token. Empty searches and invalid
-bookmark input return 400; upstream GitHub failures and rate limits are surfaced
-as API errors.
+Search and bookmark endpoints require a valid bearer token. Empty searches and
+invalid bookmark input return 400; upstream GitHub failures and rate limits are
+surfaced as API errors.
 
 ## Build
 
