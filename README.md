@@ -1,20 +1,8 @@
 # GitHub Repository Explorer
 
-Search GitHub repositories, bookmark results, and manage bookmarks with a
-separate in-memory session for each demo user.
-
-## Architecture
-
-- **Frontend:** Angular 22 standalone components, Angular Material, RxJS,
-  HttpClient, and Angular Router.
-- **Backend:** .NET 10 ASP.NET Core Web API. The backend calls GitHub's
-  repository search API and preserves complete repository JSON objects.
-- **Authentication:** predefined demo users and signed JWT bearer tokens.
-- **Storage:** a custom, thread-safe in-memory bookmark service; no database,
-  Redis, or ASP.NET Core Session.
-
-The Angular application is in `frontend\github-explorer`; the API is in
-`backend\GitHubExplorer.Api`. Development prompts are in `docs\prompts.md`.
+Search GitHub repositories and save bookmarks with Angular Material and a
+.NET API. Users authenticate with JWT; complete repository objects are kept in
+a custom in-memory session per user. Bookmarks are lost when the API restarts.
 
 ## Prerequisites
 
@@ -23,7 +11,7 @@ The Angular application is in `frontend\github-explorer`; the API is in
   the Node 22 series, or Node.js 26 or later.
 - npm and internet access for package installation and GitHub searches.
 
-## Backend configuration and startup
+## Run the backend
 
 From the repository root in PowerShell:
 
@@ -31,15 +19,13 @@ From the repository root in PowerShell:
 dotnet run --project backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj
 ```
 
-The launch profile uses Development, listens at `http://localhost:5071`, and
-enables Swagger at `http://localhost:5071/swagger`. If no JWT signing key is
-configured in Development, the API logs a warning and uses a public,
-predictable development-only key. A configured key takes precedence. This
-fallback is insecure and must never be used for a deployed environment.
+The launch profile uses Development and listens at `http://localhost:5071`.
+If no JWT signing key is configured in Development, the API logs a warning and
+uses a public, predictable development-only key. A configured key takes
+precedence. This fallback is insecure and must never be used for a deployed
+environment.
 
-Non-secret defaults are in `backend\GitHubExplorer.Api\appsettings.json`, with
-an example in `backend\GitHubExplorer.Api\appsettings.example.json`. For
-non-Development environments, supply a securely generated, unique
+For non-Development environments, supply a securely generated, unique
 `Jwt:SigningKey` through an environment variable or secret provider; startup
 fails without one. The key must contain at least 32 UTF-8 bytes. For example,
 to run Production locally without the Development launch profile:
@@ -50,10 +36,9 @@ $env:Jwt__SigningKey = [System.Net.NetworkCredential]::new('', (Read-Host 'JWT s
 dotnet run --project backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj --no-launch-profile
 ```
 
-Configure issuer, audience, expiration, allowed CORS origins and HTTPS as needed.
 Never commit real signing keys.
 
-## Frontend startup
+## Run the frontend
 
 In another PowerShell terminal, from the repository root:
 
@@ -82,23 +67,6 @@ stores salted password hashes, not plaintext passwords.
 | `tamir` | `Demo456!` |
 | `guest` | `Demo789!` |
 
-There is no registration or database. Replace the demo authentication design
-and use HTTPS and appropriate secret management for any real deployment.
-
-## Authentication and bookmarks
-
-After login, Angular keeps the JWT in `sessionStorage` and attaches it only to
-requests for the configured backend API. Route guards redirect unauthenticated
-users to login; the API independently validates the signature, issuer, audience,
-expiry, and user ID. Logout removes the token from the browser session.
-
-Bookmarks are stored only in backend memory, keyed by the user ID from validated
-JWT claims and the GitHub repository ID. The complete repository object is
-preserved, including fields not displayed in the UI. Duplicate bookmarks are
-prevented. Bookmarks persist across logout and login for the same user while the
-backend process is running, but are lost when it restarts. Memory is not shared
-between backend instances.
-
 ## API endpoints
 
 | Method and endpoint | Description |
@@ -112,13 +80,3 @@ between backend instances.
 Search and bookmark endpoints require a valid bearer token. Empty searches and
 invalid bookmark input return 400; upstream GitHub failures and rate limits are
 surfaced as API errors.
-
-## Build
-
-From the repository root:
-
-```powershell
-dotnet build backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj
-Set-Location frontend\github-explorer
-npm run build
-```

@@ -21,7 +21,6 @@ TestResults/
 .DS_Store
 Thumbs.db
 appsettings.*.json
-!appsettings.example.json
 .env
 .env.*
 !.env.example

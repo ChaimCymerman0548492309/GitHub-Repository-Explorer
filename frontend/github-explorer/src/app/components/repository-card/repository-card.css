@@ -8,18 +8,6 @@ mat-card-title {
   overflow-wrap: anywhere;
 }
 
-.description {
-  overflow-wrap: anywhere;
-}
-
-.metadata {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  color: #505763;
-  font-size: 0.9rem;
-}
-
 mat-card-actions {
   display: flex;
   flex-wrap: wrap;
