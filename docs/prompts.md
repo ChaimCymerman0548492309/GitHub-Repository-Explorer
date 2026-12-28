@@ -505,3 +505,8 @@ the original assignment, keeping demo login as the minimal JWT implementation
 and complete per-user bookmarks in memory. Use a search gallery with a
 bookmark button on each card and a separate bookmarks screen; remove extras,
 update the README, build and manually verify the project, then commit and push.
+
+**2026-12-28 — Card enrichment prompt (summary):** Show a two-line description
+and available stars, forks and language on search and bookmark cards, while
+retaining the View link, bookmark actions and complete stored repository object.
+Build the frontend, visually check long and empty descriptions, commit and push.
