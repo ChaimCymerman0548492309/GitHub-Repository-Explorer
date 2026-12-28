@@ -14,6 +14,7 @@ public class GitHubSearchResponse
     [JsonPropertyName("items")]
     public required List<GitHubRepository> Items { get; set; }
 
+    // Preserve other fields returned by GitHub alongside the typed search results.
     [JsonExtensionData]
     public Dictionary<string, JsonElement> AdditionalProperties { get; set; } = new();
 }

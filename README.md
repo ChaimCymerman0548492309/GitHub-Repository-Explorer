@@ -25,25 +25,33 @@ The Angular application is in `frontend\github-explorer`; the API is in
 
 ## Backend configuration and startup
 
-From the repository root in PowerShell, generate a development JWT signing key
-and store it outside the project using .NET user secrets:
+From the repository root in PowerShell:
 
 ```powershell
-$project = 'backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj'
-$keyBytes = New-Object byte[] 32
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-try { $rng.GetBytes($keyBytes) } finally { $rng.Dispose() }
-dotnet user-secrets set 'Jwt:SigningKey' ([Convert]::ToBase64String($keyBytes)) --project $project
-dotnet run --project $project
+dotnet run --project backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj
 ```
 
-The Development API listens at `http://localhost:5071`; Swagger is available at
-`http://localhost:5071/swagger`. Non-secret defaults are in
-`backend\GitHubExplorer.Api\appsettings.json`, with an example in
-`backend\GitHubExplorer.Api\appsettings.example.json`. For other environments,
-provide `Jwt__SigningKey` through an environment variable or secret provider.
-The key must contain at least 32 UTF-8 bytes. Configure issuer, audience,
-expiration, and allowed CORS origins as needed. Never commit signing keys.
+The launch profile uses Development, listens at `http://localhost:5071`, and
+enables Swagger at `http://localhost:5071/swagger`. If no JWT signing key is
+configured in Development, the API logs a warning and uses a public,
+predictable development-only key. A configured key takes precedence. This
+fallback is insecure and must never be used for a deployed environment.
+
+Non-secret defaults are in `backend\GitHubExplorer.Api\appsettings.json`, with
+an example in `backend\GitHubExplorer.Api\appsettings.example.json`. For
+non-Development environments, supply a securely generated, unique
+`Jwt:SigningKey` through an environment variable or secret provider; startup
+fails without one. The key must contain at least 32 UTF-8 bytes. For example,
+to run Production locally without the Development launch profile:
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = 'Production'
+$env:Jwt__SigningKey = [System.Net.NetworkCredential]::new('', (Read-Host 'JWT signing key' -AsSecureString)).Password
+dotnet run --project backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj --no-launch-profile
+```
+
+Configure issuer, audience, expiration, allowed CORS origins and HTTPS as needed.
+Never commit real signing keys.
 
 ## Frontend startup
 
@@ -58,6 +66,10 @@ npm start
 Open `http://localhost:4200`. The API base URL is configured in
 `frontend\github-explorer\src\environments\environment.ts`. The backend's
 default CORS configuration allows `http://localhost:4200`.
+
+After signing in, search for repositories using Enter or the Search button.
+Use a result card's Bookmark button to save it. Open Bookmarks in the navigation
+to view and remove saved repositories.
 
 ## Demo users
 

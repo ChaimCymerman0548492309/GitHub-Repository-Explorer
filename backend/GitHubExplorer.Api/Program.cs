@@ -10,6 +10,13 @@ var builder = WebApplication.CreateBuilder(args);
 var issuer = builder.Configuration["Jwt:Issuer"];
 var audience = builder.Configuration["Jwt:Audience"];
 var signingKey = builder.Configuration["Jwt:SigningKey"];
+var usingDevelopmentSigningKey = builder.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(signingKey);
+
+if (usingDevelopmentSigningKey)
+{
+    // Public, predictable key for local development only; never use it in a deployed environment.
+    signingKey = "DEVELOPMENT-ONLY-INSECURE-KEY-DO-NOT-USE-IN-PRODUCTION";
+}
 
 if (string.IsNullOrWhiteSpace(issuer) || string.IsNullOrWhiteSpace(audience))
 {
@@ -42,6 +49,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
+// Validate the token before controllers use its user ID to isolate bookmarks.
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -83,6 +91,11 @@ builder.Services.AddHttpClient<GitHubService>(client =>
 });
 
 var app = builder.Build();
+
+if (usingDevelopmentSigningKey)
+{
+    app.Logger.LogWarning("Using the public development-only JWT signing key. Do not use it outside local development.");
+}
 
 app.UseExceptionHandler();
 

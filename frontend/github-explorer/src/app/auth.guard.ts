@@ -5,5 +5,6 @@ import { AuthService } from './services/auth.service';
 
 export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
+  // The guard handles navigation; the backend still validates every token.
   return auth.getToken() ? true : inject(Router).createUrlTree(['/login']);
 };

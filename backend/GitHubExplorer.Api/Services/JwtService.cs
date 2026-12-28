@@ -14,6 +14,7 @@ public class JwtService(string issuer, string audience, string signingKey, int e
 
     public string CreateToken(AuthenticatedUser user)
     {
+        // The subject becomes the validated user ID used to partition bookmarks.
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id),

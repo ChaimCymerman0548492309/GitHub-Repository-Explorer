@@ -4,6 +4,14 @@
     <mat-card-subtitle>Use a demo account to explore GitHub repositories.</mat-card-subtitle>
   </mat-card-header>
   <mat-card-content>
+    <div class="demo-accounts">
+      <p>Demo accounts (username / password):</p>
+      <ul>
+        <li><code>chaim</code> / <code>Demo123!</code></li>
+        <li><code>tamir</code> / <code>Demo456!</code></li>
+        <li><code>guest</code> / <code>Demo789!</code></li>
+      </ul>
+    </div>
     <form class="login-form" [formGroup]="form" (ngSubmit)="login()">
       <mat-form-field appearance="outline">
         <mat-label>Username</mat-label>

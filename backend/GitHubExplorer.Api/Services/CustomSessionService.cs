@@ -7,6 +7,7 @@ namespace GitHubExplorer.Api.Services;
 
 public class CustomSessionService
 {
+    // Each authenticated user has an independent, in-memory set keyed by GitHub repository ID.
     private readonly ConcurrentDictionary<string, ConcurrentDictionary<long, GitHubRepository>> bookmarks = new();
 
     public bool AddBookmark(ClaimsPrincipal user, GitHubRepository repository)

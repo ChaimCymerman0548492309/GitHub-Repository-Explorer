@@ -35,6 +35,7 @@ public class RepositoriesController(GitHubService gitHubService) : ControllerBas
         }
         catch (GitHubSearchException ex)
         {
+            // Return the service's safe, actionable error rather than exposing upstream details.
             return Problem(statusCode: ex.StatusCode, title: "Repository search failed", detail: ex.Message);
         }
     }

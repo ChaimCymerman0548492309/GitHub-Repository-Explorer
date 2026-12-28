@@ -63,6 +63,7 @@ export class LoginComponent {
       finalize(() => this.loading.set(false)),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
+      // AuthService stores the token before navigation reaches a guarded route.
       next: () => void this.router.navigateByUrl('/search'),
       error: (error: unknown) => this.error.set(apiErrorMessage(error, 'Could not sign in. Please try again.')),
     });

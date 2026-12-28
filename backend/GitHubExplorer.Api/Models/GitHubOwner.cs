@@ -11,6 +11,7 @@ public class GitHubOwner
     [JsonPropertyName("avatar_url")]
     public required string AvatarUrl { get; set; }
 
+    // Keep unmodeled owner fields when a repository is bookmarked.
     [JsonExtensionData]
     public Dictionary<string, JsonElement> AdditionalProperties { get; set; } = new();
 }

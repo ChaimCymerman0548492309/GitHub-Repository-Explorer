@@ -11,6 +11,7 @@ public class GitHubService(HttpClient client, ILogger<GitHubService> logger)
     {
         try
         {
+            // Only the backend contacts GitHub; escape the keyword as a single query value.
             var query = Uri.EscapeDataString(keyword);
             using var response = await client.GetAsync($"search/repositories?q={query}", cancellationToken);
 

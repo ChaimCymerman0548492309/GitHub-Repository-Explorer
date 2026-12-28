@@ -13,6 +13,7 @@ import { GitHubRepository } from '../../models/repository.model';
 })
 export class RepositoryCardComponent {
   readonly repository = input.required<GitHubRepository>();
+  // The same card adds bookmarks in search and removes them on the bookmarks screen.
   readonly mode = input<'bookmark' | 'remove'>('bookmark');
   readonly bookmarked = input(false);
   readonly disabled = input(false);

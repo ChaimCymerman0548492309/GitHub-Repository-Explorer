@@ -43,6 +43,7 @@ export class AuthService {
   }
 
   private isUnexpiredToken(token: string): boolean {
+    // This is only a local expiry check; the backend validates the JWT signature and claims.
     const parts = token.split('.');
     if (parts.length !== 3 || !parts[1]) {
       return false;

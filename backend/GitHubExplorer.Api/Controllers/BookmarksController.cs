@@ -10,6 +10,7 @@ namespace GitHubExplorer.Api.Controllers;
 [Route("api/bookmarks")]
 public class BookmarksController(CustomSessionService session) : ControllerBase
 {
+    // The session derives the owner from the validated principal, never from request data.
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<GitHubRepository>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

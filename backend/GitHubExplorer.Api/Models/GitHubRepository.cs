@@ -31,6 +31,7 @@ public class GitHubRepository
     [JsonPropertyName("owner")]
     public required GitHubOwner Owner { get; set; }
 
+    // Preserve GitHub fields that the UI does not explicitly model.
     [JsonExtensionData]
     public Dictionary<string, JsonElement> AdditionalProperties { get; set; } = new();
 }

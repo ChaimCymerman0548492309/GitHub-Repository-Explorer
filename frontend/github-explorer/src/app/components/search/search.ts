@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { finalize } from 'rxjs';
+import { finalize, takeUntil } from 'rxjs';
 
 import { GitHubRepository } from '../../models/repository.model';
 import { apiErrorMessage } from '../../services/api-error';
@@ -40,10 +40,16 @@ export class SearchComponent implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly bookmarksLoading = signal(false);
   protected readonly bookmarkError = signal<string | null>(null);
-  protected readonly bookmarkedIds = signal<Set<number>>(new Set());
-  protected readonly pendingIds = signal<Set<number>>(new Set());
+  protected readonly savedRepositories = signal<GitHubRepository[]>([]);
+  protected readonly bookmarkedIds = computed(() => new Set(this.savedRepositories().map((repository) => repository.id)));
+  protected readonly pendingId = signal<number | null>(null);
 
   ngOnInit(): void {
+    this.keyword.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.results.set([]);
+      this.searched.set(false);
+      this.error.set(null);
+    });
     this.loadBookmarks();
   }
 
@@ -64,6 +70,8 @@ export class SearchComponent implements OnInit {
     this.searched.set(true);
     this.loading.set(true);
     this.repositories.search(keyword).pipe(
+      // Discard an in-flight response when the user changes the search.
+      takeUntil(this.keyword.valueChanges),
       finalize(() => this.loading.set(false)),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
@@ -83,28 +91,25 @@ export class SearchComponent implements OnInit {
       finalize(() => this.bookmarksLoading.set(false)),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
-      next: (repositories) => this.bookmarkedIds.set(new Set(repositories.map((repository) => repository.id))),
-      error: (error: unknown) => this.bookmarkError.set(apiErrorMessage(error, 'Could not load bookmark status.')),
+      next: (repositories) => this.savedRepositories.set(repositories),
+      error: (error: unknown) => this.bookmarkError.set(apiErrorMessage(error, 'Could not load bookmarks.')),
     });
   }
 
   protected addBookmark(repository: GitHubRepository): void {
     if (this.bookmarksLoading() || this.bookmarkError() || this.bookmarkedIds().has(repository.id) ||
-        this.pendingIds().has(repository.id)) {
+        this.pendingId() !== null) {
       return;
     }
 
-    this.pendingIds.update((ids) => new Set(ids).add(repository.id));
+    this.pendingId.set(repository.id);
     this.bookmarks.addBookmark(repository).pipe(
-      finalize(() => this.pendingIds.update((ids) => {
-        const next = new Set(ids);
-        next.delete(repository.id);
-        return next;
-      })),
+      finalize(() => this.pendingId.set(null)),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe({
       next: () => {
-        this.bookmarkedIds.update((ids) => new Set(ids).add(repository.id));
+        // Reload the authoritative list, including when the API reports an existing bookmark.
+        this.loadBookmarks();
         this.snackBar.open('Repository bookmarked.', 'Close', { duration: 3000 });
       },
       error: (error: unknown) => this.snackBar.open(

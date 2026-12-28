@@ -22,6 +22,7 @@ public class AuthController(DemoUserService users, JwtService jwtService) : Cont
                 detail: "Invalid username or password.");
         }
 
+        // Issue a token only after the demo password hash has been verified.
         return Ok(new LoginResponse(jwtService.CreateToken(user), user));
     }
 }

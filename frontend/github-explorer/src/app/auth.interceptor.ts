@@ -12,6 +12,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const base = new URL(environment.apiBaseUrl, document.baseURI);
   const url = new URL(request.url, document.baseURI);
   const basePath = base.pathname.replace(/\/+$/, '');
+  // Never send the bearer token to another origin or outside the configured API path.
   const isBackend = url.origin === base.origin &&
     (url.pathname === basePath || url.pathname.startsWith(`${basePath}/`));
 

@@ -40,8 +40,8 @@
       <app-repository-card
         [repository]="repository"
         [bookmarked]="bookmarkedIds().has(repository.id)"
-        [busy]="pendingIds().has(repository.id)"
-        [disabled]="bookmarksLoading() || bookmarkError() !== null"
+        [busy]="pendingId() === repository.id"
+        [disabled]="bookmarksLoading() || bookmarkError() !== null || pendingId() !== null"
         (actionSelected)="addBookmark($event)"
       />
     }

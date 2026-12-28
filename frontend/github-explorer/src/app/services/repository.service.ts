@@ -9,6 +9,7 @@ export class RepositoryService {
   private readonly http = inject(HttpClient);
 
   search(keyword: string) {
+    // Send the query to our API, not directly to GitHub.
     const params = new HttpParams().set('q', keyword);
     return this.http.get<GitHubSearchResponse>(`${environment.apiBaseUrl}/repositories/search`, { params });
   }

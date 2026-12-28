@@ -74,6 +74,7 @@ export class BookmarksComponent implements OnInit {
       error: (error: unknown) => {
         this.snackBar.open(apiErrorMessage(error, 'Could not remove the bookmark.'), 'Close', { duration: 5000 });
         if (error instanceof HttpErrorResponse && error.status === 404) {
+          // Another session may have removed it; refresh the authoritative list.
           this.loadBookmarks();
         }
       },
