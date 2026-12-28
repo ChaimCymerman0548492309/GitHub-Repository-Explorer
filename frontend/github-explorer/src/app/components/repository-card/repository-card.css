@@ -8,6 +8,31 @@ mat-card-title {
   overflow-wrap: anywhere;
 }
 
+.repository-details {
+  padding-top: 0.75rem;
+}
+
+.description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: #505763;
+  font-size: 0.875rem;
+}
+
+.description + .metadata {
+  margin-top: 0.5rem;
+}
+
 mat-card-actions {
   display: flex;
   flex-wrap: wrap;

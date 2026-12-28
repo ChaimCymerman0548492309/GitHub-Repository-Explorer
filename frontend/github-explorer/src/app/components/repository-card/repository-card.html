@@ -5,6 +5,27 @@
     <mat-card-subtitle>{{ repository().owner.login }}</mat-card-subtitle>
   </mat-card-header>
 
+  @if (repository().description?.trim() || repository().stargazers_count != null || repository().forks_count != null || repository().language?.trim()) {
+    <mat-card-content class="repository-details">
+      @if (repository().description?.trim()) {
+        <p class="description">{{ repository().description }}</p>
+      }
+      @if (repository().stargazers_count != null || repository().forks_count != null || repository().language?.trim()) {
+        <div class="metadata">
+          @if (repository().stargazers_count != null) {
+            <span>Stars: {{ repository().stargazers_count }}</span>
+          }
+          @if (repository().forks_count != null) {
+            <span>Forks: {{ repository().forks_count }}</span>
+          }
+          @if (repository().language?.trim()) {
+            <span>{{ repository().language }}</span>
+          }
+        </div>
+      }
+    </mat-card-content>
+  }
+
   <mat-card-actions>
     <a mat-button [href]="repository().html_url" target="_blank" rel="noopener noreferrer">View</a>
     <button

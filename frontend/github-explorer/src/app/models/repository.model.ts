@@ -4,7 +4,7 @@ export type JsonValue =
   | boolean
   | null
   | JsonValue[]
-  | { [key: string]: JsonValue };
+  | { [key: string]: JsonValue | undefined };
 
 export interface GitHubOwner {
   login: string;
@@ -19,9 +19,10 @@ export interface GitHubRepository {
   description: string | null;
   html_url: string;
   stargazers_count: number;
+  forks_count?: number | null;
   language: string | null;
   owner: GitHubOwner;
-  [key: string]: JsonValue;
+  [key: string]: JsonValue | undefined;
 }
 
 export interface GitHubSearchResponse {

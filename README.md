@@ -53,9 +53,10 @@ Open `http://localhost:4200`. The API base URL is configured in
 default CORS configuration allows `http://localhost:4200`.
 
 After signing in, search for repositories using Enter or the Search button.
-Use a result card's Bookmark button to save it. Open Bookmarks in the navigation
-to view and remove saved repositories. View opens a repository on GitHub in a
-new tab.
+Cards show available descriptions, star and fork counts, and language. Use a
+result card's Bookmark button to save it. Open Bookmarks in the navigation to
+view and remove saved repositories. View opens a repository on GitHub in a new
+tab.
 
 ## Demo users
 
