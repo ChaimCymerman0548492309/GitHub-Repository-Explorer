@@ -492,3 +492,16 @@ warnings and errors, and the Angular production build succeeded without a
 bundle-budget warning. No automated tests or manual end-to-end checks were run,
 as requested. The workspace is not a Git repository, so committed history could
 not be inspected.
+
+## Final verification and alignment
+
+**2026-12-28 — Pre-submission verification prompt (summary):** Inventory the
+project files, build both applications, run ten API checks and inspect the
+frontend. Report a requirements checklist and submission verdict without
+changing, creating or deleting code or files.
+
+**2026-12-28 — Assignment alignment prompt (summary):** Align the project with
+the original assignment, keeping demo login as the minimal JWT implementation
+and complete per-user bookmarks in memory. Use a search gallery with a
+bookmark button on each card and a separate bookmarks screen; remove extras,
+update the README, build and manually verify the project, then commit and push.
