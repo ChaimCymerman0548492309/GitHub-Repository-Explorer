@@ -11,6 +11,10 @@ import { GitHubRepository } from '../../models/repository.model';
   templateUrl: './repository-card.html',
   styleUrl: './repository-card.css',
 })
+/**
+ * One repository in the gallery: name, owner avatar and a bookmark/remove action.
+ * The same card serves the search results ('bookmark') and the bookmarks screen ('remove').
+ */
 export class RepositoryCardComponent {
   readonly repository = input.required<GitHubRepository>();
   readonly mode = input<'bookmark' | 'remove'>('bookmark');

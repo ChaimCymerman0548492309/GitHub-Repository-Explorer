@@ -23,6 +23,10 @@ import { RepositoryCardComponent } from '../repository-card/repository-card';
   ],
   templateUrl: './bookmarks.html',
 })
+/**
+ * Bookmarks screen (bonus): lists the current user's saved repositories from the
+ * backend session store and allows removing them.
+ */
 export class BookmarksComponent implements OnInit {
   private readonly bookmarks = inject(BookmarkService);
   private readonly snackBar = inject(MatSnackBar);
@@ -53,6 +57,7 @@ export class BookmarksComponent implements OnInit {
     });
   }
 
+  /** Removes a bookmark; a 404 means it is already gone, so the list is reloaded. */
   protected removeBookmark(repository: GitHubRepository): void {
     if (this.pendingIds().has(repository.id)) {
       return;

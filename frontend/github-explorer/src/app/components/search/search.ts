@@ -27,6 +27,11 @@ import { RepositoryCardComponent } from '../repository-card/repository-card';
   ],
   templateUrl: './search.html',
 })
+/**
+ * Search screen: runs server-side repository searches (button or Enter) and shows the
+ * results as a gallery of cards. Existing bookmarks are loaded up front so cards can
+ * show their bookmarked state and duplicates are prevented in the UI as well.
+ */
 export class SearchComponent implements OnInit {
   private readonly repositories = inject(RepositoryService);
   private readonly bookmarks = inject(BookmarkService);
@@ -47,6 +52,7 @@ export class SearchComponent implements OnInit {
     this.loadBookmarks();
   }
 
+  /** Searches by the trimmed keyword; an empty keyword is a validation error, not a request. */
   protected search(): void {
     if (this.loading()) {
       return;
@@ -88,6 +94,7 @@ export class SearchComponent implements OnInit {
     });
   }
 
+  /** Bookmarks the complete repository object; pendingIds blocks double-clicks per card. */
   protected addBookmark(repository: GitHubRepository): void {
     if (this.bookmarksLoading() || this.bookmarkError() || this.bookmarkedIds().has(repository.id) ||
         this.pendingIds().has(repository.id)) {

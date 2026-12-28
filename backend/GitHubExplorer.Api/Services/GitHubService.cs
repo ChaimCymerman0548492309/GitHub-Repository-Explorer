@@ -5,8 +5,14 @@ using GitHubExplorer.Api.Models;
 
 namespace GitHubExplorer.Api.Services;
 
+/// <summary>
+/// Server-side GitHub repository search. Calling GitHub from the backend keeps the
+/// browser away from the upstream API and lets us translate rate limits, timeouts
+/// and invalid responses into clear API errors for the client.
+/// </summary>
 public class GitHubService(HttpClient client, ILogger<GitHubService> logger)
 {
+    /// <summary>Searches repositories by keyword, preserving GitHub's complete JSON objects.</summary>
     public async Task<GitHubSearchResponse> SearchAsync(string keyword, CancellationToken cancellationToken)
     {
         try
@@ -76,6 +82,7 @@ public class GitHubService(HttpClient client, ILogger<GitHubService> logger)
     }
 }
 
+/// <summary>An upstream GitHub failure already mapped to the HTTP status returned to the client.</summary>
 public sealed class GitHubSearchException(int statusCode, string message) : Exception(message)
 {
     public int StatusCode { get; } = statusCode;

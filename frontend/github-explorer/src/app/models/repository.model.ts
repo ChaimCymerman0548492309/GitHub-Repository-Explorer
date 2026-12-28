@@ -1,3 +1,5 @@
+// The index signatures keep every field GitHub returned, not only the ones the UI
+// displays, so bookmarking a result stores the complete repository object.
 export type JsonValue =
   | string
   | number

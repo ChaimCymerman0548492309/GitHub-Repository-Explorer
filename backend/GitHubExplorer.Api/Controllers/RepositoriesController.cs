@@ -5,11 +5,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GitHubExplorer.Api.Controllers;
 
+/// <summary>
+/// Repository search. The GitHub API is called from the server (never from the browser),
+/// and upstream failures are translated to problem-details responses.
+/// </summary>
 [ApiController]
 [Authorize]
 [Route("api/repositories")]
 public class RepositoriesController(GitHubService gitHubService) : ControllerBase
 {
+    /// <summary>Searches GitHub repositories by keyword; requires a valid JWT.</summary>
     [HttpGet("search")]
     [ProducesResponseType<GitHubSearchResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]

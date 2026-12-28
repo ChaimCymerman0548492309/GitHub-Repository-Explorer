@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
+/** Extracts the backend's problem-details message, with a friendly text when it is unreachable. */
 export function apiErrorMessage(error: unknown, fallback: string): string {
   if (error instanceof HttpErrorResponse) {
     if (error.status === 0) {

@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace GitHubExplorer.Api.Models;
 
+/// <summary>GitHub search envelope; extension data preserves any extra top-level fields.</summary>
 public class GitHubSearchResponse
 {
     [JsonPropertyName("total_count")]

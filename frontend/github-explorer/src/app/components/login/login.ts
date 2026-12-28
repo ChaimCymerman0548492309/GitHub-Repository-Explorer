@@ -25,6 +25,7 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
+/** Login screen: on success the JWT is stored by AuthService and the user lands on search. */
 export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);

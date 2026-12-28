@@ -25,8 +25,31 @@ The Angular application is in `frontend\github-explorer`; the API is in
 
 ## Backend configuration and startup
 
-From the repository root in PowerShell, generate a development JWT signing key
-and store it outside the project using .NET user secrets:
+In Development the backend runs immediately, with no setup: from the repository
+root in PowerShell:
+
+```powershell
+dotnet run --project backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj
+```
+
+`dotnet run` uses the project's launch profile, which sets
+`ASPNETCORE_ENVIRONMENT=Development`. If no valid `Jwt:SigningKey` is configured,
+Development falls back to a clearly marked development-only signing key in
+`Program.cs`, so no user-secrets step is needed to try the project. That fallback
+value is public and well known — it is not a secret and must never protect a real
+deployment. (If you start the API without the launch profile, set
+`ASPNETCORE_ENVIRONMENT=Development` yourself to get the same behavior.)
+
+The Development API listens at `http://localhost:5071`; Swagger is available at
+`http://localhost:5071/swagger`. Non-secret defaults are in
+`backend\GitHubExplorer.Api\appsettings.json`, with an example in
+`backend\GitHubExplorer.Api\appsettings.example.json`.
+
+For any environment other than Development, a real signing key is required: the
+API refuses to start without one. Provide `Jwt:SigningKey` outside source
+control — for example through the `Jwt__SigningKey` environment variable, .NET
+user secrets, or a secret provider. The key must contain at least 32 UTF-8
+bytes. To generate one and store it in user secrets from PowerShell:
 
 ```powershell
 $project = 'backend\GitHubExplorer.Api\GitHubExplorer.Api.csproj'
@@ -34,16 +57,11 @@ $keyBytes = New-Object byte[] 32
 $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
 try { $rng.GetBytes($keyBytes) } finally { $rng.Dispose() }
 dotnet user-secrets set 'Jwt:SigningKey' ([Convert]::ToBase64String($keyBytes)) --project $project
-dotnet run --project $project
 ```
 
-The Development API listens at `http://localhost:5071`; Swagger is available at
-`http://localhost:5071/swagger`. Non-secret defaults are in
-`backend\GitHubExplorer.Api\appsettings.json`, with an example in
-`backend\GitHubExplorer.Api\appsettings.example.json`. For other environments,
-provide `Jwt__SigningKey` through an environment variable or secret provider.
-The key must contain at least 32 UTF-8 bytes. Configure issuer, audience,
-expiration, and allowed CORS origins as needed. Never commit signing keys.
+A configured key is used in Development too, so setting one overrides the
+fallback. Configure issuer, audience, expiration, and allowed CORS origins as
+needed. Never commit signing keys.
 
 ## Frontend startup
 

@@ -7,6 +7,11 @@ import { environment } from '../../environments/environment';
 
 const TOKEN_KEY = 'github-explorer-token';
 
+/**
+ * Owns the client side of the JWT flow: login stores the token in sessionStorage
+ * (cleared when the tab session ends), getToken drops an expired token, and logout
+ * removes it. The token itself is only decoded here to check expiry, never trusted.
+ */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -18,6 +23,7 @@ export class AuthService {
     this.getToken();
   }
 
+  /** Authenticates against the backend and stores the returned JWT for this session. */
   login(request: LoginRequest) {
     return this.http.post<LoginResponse>(`${environment.apiBaseUrl}/auth/login`, request).pipe(
       tap(({ token }) => {
@@ -27,6 +33,7 @@ export class AuthService {
     );
   }
 
+  /** Returns the stored token, or null after clearing it if it has expired. */
   getToken(): string | null {
     const token = this.token();
     if (token && !this.isUnexpiredToken(token)) {
@@ -37,6 +44,7 @@ export class AuthService {
     return token;
   }
 
+  /** Ends the local session; server-side bookmarks survive until the backend restarts. */
   logout(): void {
     sessionStorage.removeItem(TOKEN_KEY);
     this.token.set(null);

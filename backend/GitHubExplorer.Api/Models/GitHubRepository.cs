@@ -4,6 +4,11 @@ using System.Text.Json.Serialization;
 
 namespace GitHubExplorer.Api.Models;
 
+/// <summary>
+/// A GitHub repository as returned by the search API. Fields the UI does not display
+/// are kept in <see cref="AdditionalProperties"/> via JSON extension data, so a bookmark
+/// stores the complete original object rather than only the displayed subset.
+/// </summary>
 public class GitHubRepository
 {
     [JsonPropertyName("id")]

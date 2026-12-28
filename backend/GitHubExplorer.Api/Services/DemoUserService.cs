@@ -3,6 +3,10 @@ using Microsoft.AspNetCore.Identity;
 
 namespace GitHubExplorer.Api.Services;
 
+/// <summary>
+/// Predefined demo users for the assignment (no registration or database).
+/// Only salted password hashes are stored, never plaintext passwords.
+/// </summary>
 public class DemoUserService
 {
     private const string ChaimHash = "AQAAAAIACSfAAAAAECYJ/oO8jNf4bxYwp7VCy/+AqUZdZQkiyVOxtEP7ZPWP8vWTO7WiB4XmoVlckqFlFA==";
@@ -16,6 +20,7 @@ public class DemoUserService
 
     private readonly PasswordHasher<string> _passwordHasher = new();
 
+    /// <summary>Returns the user when the password matches its stored hash, otherwise null.</summary>
     public AuthenticatedUser? Authenticate(string username, string password)
     {
         Users.TryGetValue(username, out var user);
